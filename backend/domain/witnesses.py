@@ -34,4 +34,7 @@ def catalogue(conn, code):
            LEFT JOIN cue_readings c ON c.turn_id=t.id LEFT JOIN witnessed_views r ON r.turn_id=t.id
            WHERE t.scene_code=%s ORDER BY t.revision""", (code,),
     ).fetchall()
-    return {**item, "turns": turns}
+    slips = conn.execute(
+        "SELECT * FROM rearrangement_slips WHERE scene_code=%s ORDER BY id", (code,),
+    ).fetchall()
+    return {**item, "turns": turns, "rearrangements": slips}
